@@ -1,0 +1,33 @@
+@import "tailwindcss/preflight";
+@tailwind utilities;
+@tailwind utilities;
+
+:root {
+  --color-primary: #003366;
+  --color-accent: #FFD600;
+  --color-surface: #F5F7FA;
+  --color-border: #E0E3E8;
+  --color-sidebar-bg: #002244;
+  --color-sidebar-active: #FFD600;
+}
+
+body {
+  background: var(--color-surface);
+  color: #222;
+}
+
+[data-theme="turkcell"] .bg-primary {
+  background-color: var(--color-primary);
+}
+[data-theme="turkcell"] .text-primary {
+  color: var(--color-primary);
+}
+[data-theme="turkcell"] .bg-accent {
+  background-color: var(--color-accent);
+}
+[data-theme="turkcell"] .text-accent {
+  color: var(--color-accent);
+}
+[data-theme="turkcell"] .border-surface {
+  border-color: var(--color-border);
+}
