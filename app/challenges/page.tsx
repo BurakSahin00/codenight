@@ -2,10 +2,15 @@
 
 import ChallengesTable from '../../components/challenges/ChallengesTable';
 
+import { Card } from "@/components/ui/Card";
+import ChallengesTable from "@/components/challenges/ChallengesTable";
+
 export default function ChallengesPage() {
   return (
-    <section className="max-w-4xl mx-auto p-4">
-      <ChallengesTable />
-    </section>
+    <div className="max-w-7xl mx-auto space-y-8">
+      <Card>
+        <ChallengesTable />
+      </Card>
+    </div>
   );
 }

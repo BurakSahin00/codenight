@@ -1,39 +1,26 @@
 'use client';
 
-import { useRouter, useSearchParams } from 'next/navigation';
-import { CalendarDays } from 'lucide-react';
-import { useState } from 'react';
-
-function getToday() {
-  return new Date().toISOString().slice(0, 10);
-}
+import { CalendarDays } from "lucide-react";
+// import { Avatar } from "@/components/ui/avatar"; // Use your avatar component
+// import { Breadcrumb } from "@/components/ui/breadcrumb"; // Use your breadcrumb component
 
 export default function Topbar() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const asOfDate = searchParams.get('as_of_date') || getToday();
-  const [date, setDate] = useState(asOfDate);
-
-  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newDate = e.target.value;
-    setDate(newDate);
-    const params = new URLSearchParams(searchParams.toString());
-    params.set('as_of_date', newDate);
-    router.replace(`${window.location.pathname}?${params.toString()}`);
-  };
-
   return (
-    <header className="flex items-center justify-between bg-surface border-b border-surface px-6 py-4">
+    <header className="h-16 flex items-center justify-between bg-white border-b border-neutral-200 px-6">
       <div className="flex items-center gap-4">
-        <CalendarDays className="text-primary" />
-        <input
-          type="date"
-          value={date}
-          onChange={handleDateChange}
-          className="border border-surface rounded px-2 py-1 bg-white text-primary"
-        />
+        {/* <Breadcrumb /> */}
+        <h1 className="text-2xl font-semibold tracking-tight text-neutral-900">Dashboard</h1>
       </div>
-      {/* Optional: Add search or user info here */}
+      <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <CalendarDays className="text-blue-600 w-5 h-5" />
+          <input
+            type="date"
+            className="border border-neutral-200 rounded-lg px-3 py-1 text-sm bg-neutral-50 focus:outline-blue-600"
+          />
+        </div>
+        {/* <Avatar src="/avatar.png" alt="User" /> */}
+      </div>
     </header>
   );
 }
